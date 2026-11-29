@@ -1308,7 +1308,7 @@ Stacks loss per tick: X/20
 
 [b][color=purple]- Venom -[/color]
 [i]Single tick type[/i][/b]
-[left]Damage: 5
+[left]Damage: 5 * venom level
 Max stacks: 30
 Ticks per second: 3
 Defense Penetration: 25

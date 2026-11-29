@@ -34,6 +34,7 @@ var spawn_iframes = 5
 var fire_stacks = 0.0
 var fire_tick_delay = 0
 
+var venom_level = 0
 var venom_stacks = 0.0
 var venom_tick_delay = 0
 
@@ -188,7 +189,8 @@ func inflict_fire(stacks):
 	if fire_stacks <= 50:
 		fire_stacks = mini(fire_stacks + stacks, 50)
 
-func inflict_venom(stacks):
+func inflict_venom(stacks, level = 1):
+	venom_level = level
 	if venom_stacks <= 30:
 		venom_stacks = mini(venom_stacks + stacks, 30)
 
@@ -216,7 +218,7 @@ func take_burn():
 
 func take_venom():
 	if venom_stacks >= 1 and venom_tick_delay == 0:
-		take_damage(5, 25, 0, Color.WEB_PURPLE)
+		take_damage(5 * venom_level, 25, 0, Color.WEB_PURPLE)
 		venom_stacks -= 1
 		venom_tick_delay = 20
 	elif venom_tick_delay > 0:

@@ -32,6 +32,7 @@ var bt_previous_health
 var fire_stacks = 0.0
 var fire_tick_delay := 0
 
+var venom_level = 0
 var venom_stacks = 0.0
 var venom_tick_delay := 0
 
@@ -219,14 +220,15 @@ func inflict_fire(stacks):
 			fire_stacks = mini(fire_stacks + stacks, 50)
 			init_status_box("Fire", fire_stacks, 15 * fire_stacks, Color.ORANGE_RED)
 
-func inflict_venom(stacks):
+func inflict_venom(stacks, level = 1):
+	venom_level = level
 	if venom_stacks <= 30:
 		if venom_stacks > 0:
 			venom_stacks = mini(venom_stacks + stacks, 30)
-			update_status_box("Venom", venom_stacks, 20 * venom_stacks)
+			update_status_box("Venom", venom_level, 20 * venom_stacks)
 		else:
 			venom_stacks = mini(venom_stacks + stacks, 30)
-			init_status_box("Venom", venom_stacks, 20 * venom_stacks, Color.PURPLE)
+			init_status_box("Venom", venom_level, 20 * venom_stacks, Color.PURPLE)
 
 func inflict_shock(stacks):
 	if shock_stacks <= 100:
@@ -323,8 +325,8 @@ func fire_effect():
 
 func venom_effect():
 	if venom_stacks >= 1 and venom_tick_delay == 0:
-		player.take_damage(5, 25, Color.WEB_PURPLE)
-		update_status_box("Venom", venom_stacks, 20 * venom_stacks)
+		player.take_damage(5 * venom_level, 25, Color.WEB_PURPLE)
+		update_status_box("Venom", venom_level, 20 * venom_stacks)
 		venom_stacks -= 1
 		venom_tick_delay = 20
 	elif venom_tick_delay > 0:
